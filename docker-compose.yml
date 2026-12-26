@@ -1,0 +1,25 @@
+# docker compose up -d   ->  CRM on http://localhost:8765 , public forms on http://localhost:8766/f/<link>
+services:
+  crm:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8765:8765"   # the CRM (PIN protected)
+      - "8766:8766"   # public forms, post pictures, Meta webhook
+    volumes:
+      - crm-data:/data
+    environment:
+      - TZ=${TZ:-UTC}
+      - CRM_PUBLIC_URL=${CRM_PUBLIC_URL:-http://localhost:8766}
+      - CRM_APP_URL=${CRM_APP_URL:-http://localhost:8765}
+  prospector:          # optional 24/7 lead finder: docker compose --profile finder up -d
+    build: .
+    command: ["prospector"]
+    restart: unless-stopped
+    profiles: ["finder"]
+    volumes:
+      - crm-data:/data
+    environment:
+      - TZ=${TZ:-UTC}
+volumes:
+  crm-data:

@@ -1,0 +1,12 @@
+**/*.db
+**/*.db-*
+**/__pycache__
+**/setup_code.txt
+**/push_key.pem
+**/attachments
+**/post_media
+**/proposals
+dist
+.git
+data
+.env

@@ -1,0 +1,18 @@
+# Render Blueprint: New -> Blueprint -> pick this repo. Needs a paid instance for the disk (your data).
+services:
+  - type: web
+    name: my-crm
+    runtime: docker
+    plan: starter
+    dockerfilePath: ./Dockerfile
+    disk:
+      name: crm-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: CRM_PUBLIC_URL
+        sync: false   # your Render address, e.g. https://my-crm.onrender.com
+      - key: CRM_APP_URL
+        sync: false
+      - key: TZ
+        value: UTC
